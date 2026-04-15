@@ -1,0 +1,48 @@
+{
+    "name": "PyTorch Training Environment",
+    "dockerFile": "../Dockerfile",
+    "build": {
+        "args": {
+            "PYTORCH_IMAGE_TAG": "2.5.1-cuda12.1-cudnn9-runtime"
+        }
+    },
+    "customizations": {
+        "vscode": {
+            "settings": {
+                "python.pythonPath": "/opt/conda/bin/python",
+                "python.defaultInterpreterPath": "/opt/conda/bin/python",
+                "terminal.integrated.defaultProfile.linux": "bash"
+            },
+            "extensions": [
+                "ms-python.python",
+                "ms-python.vscode-pylance",
+                "ms-toolsai.jupyter",
+                "njpwerner.autodocstring",
+                "donjayamanne.githistory", 
+                "eamodio.gitlens"
+            ]
+        }
+    },
+    "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached",
+    "workspaceFolder": "/workspace",
+    "runArgs": [
+    "--gpus", "all",
+    "-v", "${localEnv:HOME}${localEnv:USERPROFILE}/.ssh/config:/home/vscode/.ssh/config:ro"
+    ],
+    // "remoteEnv": {
+    //     "SSH_AUTH_SOCK": "/ssh-agent"
+    // },
+    "forwardPorts": [8888, 6006, 5678],
+    "mounts": [
+        // mount models
+        {
+            "source": "${localEnv:HOME}${localEnv:USERPROFILE}/models",
+            "target": "/mnt/host_models",
+            "type": "bind"
+        }
+
+    ],
+    // "postCreateCommand": "pip install -r requirements.txt",
+    "remoteUser": "vscode"
+    // "shutdownAction": "stopContainer"
+}

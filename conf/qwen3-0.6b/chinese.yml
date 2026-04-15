@@ -1,0 +1,37 @@
+train:
+  batch_size: 256
+  exp_name: "qwen3-0.6b/chinese"
+  epoch: 50
+  lr_scheduler_type: "plateau"
+  cosine_restart_T0: 7623
+  lr: 2e-3
+  lr_min: 1e-5
+  use_token_cache: false
+  dataset: 'modern_chinese'
+
+  enabled_losses:
+    loss_retrieval: true
+    loss_kl: true
+    loss_pred: true
+  loss_weights:
+    loss_retrieval: 1.0
+    loss_kl: 1.0
+    loss_pred: 1.0
+  loss_weight_formulas:
+    loss_kl: "0.02 * progress"
+
+model:
+  model: "qwen3-0.6b"
+  pool_method: "la"
+  bridge_dim: 128
+  free_nats: 0.8
+  use_prior: false
+  normalize_vec: false
+#   insert_method: "append"
+#   topk: false
+  fuse: true
+  loss_retrieval_temp: 0.035
+#   device: "cuda"
+#   attr_dim: 64
+#   bridge_dim: 128
+#   maxsim_num_proxies: 8
